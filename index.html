@@ -98,7 +98,7 @@ body {
 
 		<script>
 (function(){const W=["index.wasm.gz.part0.txt"];const of=window.fetch.bind(window);
-async function unpack(files){const txt=(await Promise.all(files.map(f=>of(f).then(r=>{if(!r.ok)throw new Error(f+' '+r.status);return r.text()})))).join('');
+async function unpack(files){const txt=(await Promise.all(files.map(f=>of(f+'?v=1798732764').then(r=>{if(!r.ok)throw new Error(f+' '+r.status);return r.text()})))).join('');
 const bin=Uint8Array.from(atob(txt),c=>c.charCodeAt(0));
 const out=new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'));
 return await new Response(out).arrayBuffer();}
@@ -123,9 +123,9 @@ send(s){if(conn&&conn.open)conn.send(s);},
 poll(){const r=JSON.stringify(q);q=[];return r;},
 close(){try{conn&&conn.close();peer&&peer.destroy();}catch(e){}conn=null;peer=null;}};})();
 </script>
-<script src="index.js"></script>
+<script src="index.js?v=1798732764"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":138128,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[]};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":138144,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[]};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
